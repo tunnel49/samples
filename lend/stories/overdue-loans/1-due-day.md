@@ -11,32 +11,25 @@ when each thing should be back.
 **Not ready to start:** the words of `lending v0` aren't defined yet.
 
 ## What must hold
-In [the spec](../../lending.feature), one rule changes and two are new. Every table of loans there gets the column
-`due_day`, which is empty for a loan without one.
-
 ```gherkin
-Feature: due days
+Feature: lending
   Uses:
     data v0
     lending v0
 
-  # Changes the rule "A loan says who has what, and since when".
-  Rule: A loan says who has what, since when, and until when if that was agreed
+  + Rule: A loan says when it is due, if a day was agreed
 
-    Scenario: one loan with a due day and one without
+    + Scenario: a loan with a due day
       Given a loan with {thing: drill, person: Anna, since: 2026-11-06, due_day: 2026-11-08}
-      And a loan with {thing: tent, person: Vera, since: 2026-11-07}
       When the loans are read
       Then $result equals:
         | thing | person | since      | due_day    |
         |-------|--------|------------|------------|
         | drill | Anna   | 2026-11-06 | 2026-11-08 |
-        | tent  | Vera   | 2026-11-07 |            |
 
-  # New.
-  Rule: A due day is a day in the calendar, and not before the loan begins
+  + Rule: A due day is a day in the calendar, and not before the loan begins
 
-    Scenario: due the same day
+    + Scenario: due the same day
       Given a loan with {thing: drill, person: Anna, since: 2026-11-06, due_day: 2026-11-06}
       When the loans are read
       Then $result equals:
@@ -44,41 +37,27 @@ Feature: due days
         |-------|--------|------------|------------|
         | drill | Anna   | 2026-11-06 | 2026-11-06 |
 
-    Scenario: due the day before
+    + Scenario: due the day before
       Given a loan with {thing: tent, person: Vera, since: 2026-11-05}
       When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-05" -> $answer
       And the loans are read -> $loans
       Then $answer.refused equals true
       And $answer.reason equals "2026-11-05 is before the loan begins"
       And $loans equals:
-        | thing | person | since      | due_day |
-        |-------|--------|------------|---------|
-        | tent  | Vera   | 2026-11-05 |         |
+        | thing | person | since      |
+        |-------|--------|------------|
+        | tent  | Vera   | 2026-11-05 |
 
-    Scenario: a day that doesn't exist
+    + Scenario: a day that doesn't exist
       Given a loan with {thing: tent, person: Vera, since: 2026-11-05}
       When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-31" -> $answer
       And the loans are read -> $loans
       Then $answer.refused equals true
       And $answer.reason equals "2026-11-31 is not a day in the calendar"
       And $loans equals:
-        | thing | person | since      | due_day |
-        |-------|--------|------------|---------|
-        | tent  | Vera   | 2026-11-05 |         |
-
-  # New.
-  Rule: Loans stored without a due day are kept
-
-    Scenario: a stored loan with no due day
-      Given the stored loans are:
         | thing | person | since      |
         |-------|--------|------------|
-        | drill | Anna   | 2026-11-06 |
-      When the loans are read
-      Then $result equals:
-        | thing | person | since      | due_day |
-        |-------|--------|------------|---------|
-        | drill | Anna   | 2026-11-06 |         |
+        | tent  | Vera   | 2026-11-05 |
 ```
 
 ## On the command line
@@ -86,4 +65,5 @@ Feature: due days
 - `lend list` shows `drill: Anna, since 2026-11-06, due 2026-11-08`. A loan without a due day is shown as it is now.
 
 ## What it assumes
+- A loan without a due day has no `due_day` at all, so every table in [the spec](../../lending.feature) still holds.
 - The day is given when the thing is lent. The case needs no way to change it afterwards.
