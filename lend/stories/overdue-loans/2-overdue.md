@@ -20,12 +20,12 @@ Feature: overdue loans
   Rule: A loan is overdue from the day after its due day until it ends
 
     Scenario: on the due day and the day after
-      Given a loan with {due day: 2026-11-08} -> $Drill
+      Given a loan with {due_day: 2026-11-08} -> $Drill
       Then $Drill isn't overdue on "2026-11-08"
       And $Drill is overdue on "2026-11-09"
 
     Scenario: a loan that has ended
-      Given a loan with {due day: 2026-11-08} -> $Drill
+      Given a loan with {due_day: 2026-11-08} -> $Drill
       Then $Drill is overdue on "2026-11-09"
       When $Drill ends
       Then $Drill isn't overdue on "2026-11-09"
@@ -37,12 +37,12 @@ Feature: overdue loans
   Rule: The overdue loans say who has what, and the most overdue comes first
 
     Scenario: two are late and one isn't
-      Given a loan with {thing: drill, person: Anna, due day: 2026-11-08}
-      And a loan with {thing: tent, person: Vera, due day: 2026-11-20}
-      And a loan with {thing: step ladder, person: Omar, due day: 2026-11-03}
+      Given a loan with {thing: drill, person: Anna, due_day: 2026-11-08}
+      And a loan with {thing: tent, person: Vera, due_day: 2026-11-20}
+      And a loan with {thing: step ladder, person: Omar, due_day: 2026-11-03}
       When the overdue loans on "2026-11-10" are read
       Then $result equals:
-        | thing       | person | due day    |
+        | thing       | person | due_day    |
         |-------------|--------|------------|
         | step ladder | Omar   | 2026-11-03 |
         | drill       | Anna   | 2026-11-08 |
