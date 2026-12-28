@@ -1,0 +1,10 @@
+Kinds
+  loan: thing <str>, person <str>, since <str>
+  answer: refused <bool>, reason <str>
+
+Actions
+  the stored loans are: <seq>
+  <loan> ends
+  the loans are read -> <seq>
+  we try to lend <str> to <str> on <str> -> <answer>
+  we try to give back <str> -> <answer>

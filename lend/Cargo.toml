@@ -3,3 +3,7 @@ name = "lend"
 version = "0.1.0"
 edition = "2024"
 publish = false
+
+[dev-dependencies]
+dialekt = { git = "https://github.com/tunnel49/dialekt", rev = "cdbc060e29e87f1e55ee2ee52e6c2387c7da6a40" }
+yaml_serde = "0.10.7"
