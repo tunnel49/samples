@@ -11,6 +11,8 @@ blocked-by: 1-due-day.md
 **Not ready to start:** the words of `lending v0` aren't defined yet.
 
 ## What must hold
+Both rules are new in [the spec](../../lending.feature), and nothing in it changes.
+
 ```gherkin
 Feature: overdue loans
   Uses:

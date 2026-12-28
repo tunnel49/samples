@@ -11,13 +11,17 @@ when each thing should be back.
 **Not ready to start:** the words of `lending v0` aren't defined yet.
 
 ## What must hold
+In [the spec](../../lending.feature), one rule changes and two are new. Every table of loans there gets the column
+`due_day`, which is empty for a loan without one.
+
 ```gherkin
 Feature: due days
   Uses:
     data v0
     lending v0
 
-  Rule: A loan keeps the due day it was made with, and needs none
+  # Changes the rule "A loan says who has what, and since when".
+  Rule: A loan says who has what, since when, and until when if that was agreed
 
     Scenario: one loan with a due day and one without
       Given a loan with {thing: drill, person: Anna, since: 2026-11-06, due_day: 2026-11-08}
@@ -29,6 +33,7 @@ Feature: due days
         | drill | Anna   | 2026-11-06 | 2026-11-08 |
         | tent  | Vera   | 2026-11-07 |            |
 
+  # New.
   Rule: A due day is a day in the calendar, and not before the loan begins
 
     Scenario: due the same day
@@ -61,6 +66,7 @@ Feature: due days
         |-------|--------|------------|---------|
         | tent  | Vera   | 2026-11-05 |         |
 
+  # New.
   Rule: Loans stored without a due day are kept
 
     Scenario: a stored loan with no due day
