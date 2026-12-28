@@ -1,0 +1,18 @@
+# lend
+
+`lend` remembers what you have lent to whom.
+
+```
+$ lend out drill Anna
+$ lend out "step ladder" Omar
+$ lend list
+drill: Anna, since 2026-11-06
+step ladder: Omar, since 2026-11-06
+$ lend back drill
+```
+
+A thing is lent to one person at a time. The loans are in the file that `LEND_FILE` names, or else in `.lend` in your
+home folder: one line for each loan, with tabs between the thing, the person and the day. Days are in UTC.
+
+- `src/lib.rs` holds the commands, `src/loans.rs` the loans and their file, and `src/date.rs` the days.
+- Rust, standard library only. Run the tests with `cargo test`. They call `lend::run` in-process.
