@@ -11,34 +11,32 @@ blocked-by: 1-due-day.md
 **Not ready to start:** the words of `lending v0` aren't defined yet.
 
 ## What must hold
-Both rules are new in [the spec](../../lending.feature), and nothing in it changes.
-
 ```gherkin
-Feature: overdue loans
+Feature: lending
   Uses:
     data v0
     lending v0
 
-  Rule: A loan is overdue from the day after its due day until it ends
+  + Rule: A loan is overdue from the day after its due day until it ends
 
-    Scenario: on the due day and the day after
+    + Scenario: on the due day and the day after
       Given a loan with {due_day: 2026-11-08} -> $Drill
       Then $Drill isn't overdue on "2026-11-08"
       And $Drill is overdue on "2026-11-09"
 
-    Scenario: a loan that has ended
+    + Scenario: a loan that has ended
       Given a loan with {due_day: 2026-11-08} -> $Drill
       Then $Drill is overdue on "2026-11-09"
       When $Drill ends
       Then $Drill isn't overdue on "2026-11-09"
 
-    Scenario: no due day
+    + Scenario: no due day
       Given a loan with {since: 2026-11-06} -> $Tent
       Then $Tent isn't overdue on "2027-11-06"
 
-  Rule: The overdue loans say who has what, and the most overdue comes first
+  + Rule: The overdue loans say who has what, and the most overdue comes first
 
-    Scenario: two are late and one isn't
+    + Scenario: two are late and one isn't
       Given a loan with {thing: drill, person: Anna, due_day: 2026-11-08}
       And a loan with {thing: tent, person: Vera, due_day: 2026-11-20}
       And a loan with {thing: step ladder, person: Omar, due_day: 2026-11-03}
@@ -49,7 +47,7 @@ Feature: overdue loans
         | step ladder | Omar   | 2026-11-03 |
         | drill       | Anna   | 2026-11-08 |
 
-    Scenario: nothing is overdue
+    + Scenario: nothing is overdue
       Given a loan with {thing: drill, person: Anna, due_day: 2026-11-08}
       And a loan with {thing: tent, person: Vera}
       When the overdue loans on "2026-11-08" are read
