@@ -16,5 +16,6 @@ home folder: one line for each loan, with tabs between the thing, the person and
 
 - `lending.feature` is the spec: what `lend` does today, in [dialekt](https://github.com/tunnel49/dialekt). A Task changes it.
 - `src/lib.rs` holds the commands, `src/loans.rs` the loans and their file, and `src/date.rs` the days.
-- `tests/spec.rs` runs the spec: it is the code behind the words that `tests/lending-v0.txt` lists, a proof of concept.
+- `lending.yaml` says what the sentences of the spec mean. `tests/spec.rs` runs the spec with the code behind them, a
+  proof of concept.
 - Rust. The command uses the standard library only, and the tests also dialekt. Run them with `cargo test`.

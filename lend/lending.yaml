@@ -1,0 +1,48 @@
+language: lending
+version: v0
+about: Who has borrowed what, and since when.
+
+values:
+  thing:
+    means: What is lent.
+    type: str
+  person:
+    means: Who has it.
+    type: str
+  day:
+    means: A day in the calendar, written as 2026-11-06.
+    type: str
+  loans:
+    means: A list with the thing, the person and the first day of each loan.
+    type: seq
+
+kinds:
+  loan:
+    means: One thing that one person has, from a day until it ends.
+    fields: {thing: thing, person: person, since: day}
+    calls: lend(thing, person, since)
+  answer:
+    means: What comes of trying to lend a thing or to give it back.
+    fields: {refused: bool, reason: str}
+    reads: read_answer(answer, field)
+
+actions:
+  the stored loans are:
+    means: The loans are there already, as an earlier version of lend has stored them.
+    block: loans
+    calls: store(loans)
+  <loan> ends:
+    means: The thing is given back.
+    calls: end(loan)
+  the loans are read:
+    means: Gives the loans that haven't ended, in the order they were made.
+    gives: loans
+    calls: read_loans()
+  we try to lend <thing> to <person> on <day>:
+    means: Makes a loan from that day, unless lend refuses it.
+    gives: answer
+    calls: try_to_lend(thing, person, day)
+  we try to give back <thing>:
+    means: Ends the loan of the thing, unless lend refuses it.
+    gives: answer
+    calls: try_to_give_back(thing)
