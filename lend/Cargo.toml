@@ -5,5 +5,5 @@ edition = "2024"
 publish = false
 
 [dev-dependencies]
-dialekt = { git = "https://github.com/tunnel49/dialekt", rev = "d177302c68e0c5b971e630a5625956f42703229e" }
+dialekt = { git = "https://github.com/tunnel49/dialekt", rev = "cdbc060e29e87f1e55ee2ee52e6c2387c7da6a40" }
 yaml_serde = "0.10.7"
