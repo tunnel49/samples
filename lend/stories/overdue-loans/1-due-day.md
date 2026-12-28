@@ -20,8 +20,8 @@ Feature: due days
   Rule: A loan keeps the due day it was made with, and needs none
 
     Scenario: one loan with a due day and one without
-      Given a loan with thing "drill", person "Anna", since "2026-11-06", due day "2026-11-08"
-      And a loan with thing "tent", person "Vera", since "2026-11-07"
+      Given a loan with {thing: drill, person: Anna, since: 2026-11-06, due day: 2026-11-08}
+      And a loan with {thing: tent, person: Vera, since: 2026-11-07}
       When the loans are read
       Then $result equals:
         | thing | person | since      | due day    |
@@ -32,7 +32,7 @@ Feature: due days
   Rule: A due day is a day in the calendar, and not before the loan begins
 
     Scenario: due the same day
-      Given a loan with thing "drill", person "Anna", since "2026-11-06", due day "2026-11-06"
+      Given a loan with {thing: drill, person: Anna, since: 2026-11-06, due day: 2026-11-06}
       When the loans are read
       Then $result equals:
         | thing | person | since      | due day    |
@@ -40,9 +40,9 @@ Feature: due days
         | drill | Anna   | 2026-11-06 | 2026-11-06 |
 
     Scenario: due the day before
-      Given a loan with thing "tent", person "Vera", since "2026-11-05"
-      When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-05" as $answer
-      And the loans are read as $loans
+      Given a loan with {thing: tent, person: Vera, since: 2026-11-05}
+      When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-05" -> $answer
+      And the loans are read -> $loans
       Then $answer is refused because "2026-11-05 is before the loan begins"
       And $loans equals:
         | thing | person | since      | due day |
@@ -50,9 +50,9 @@ Feature: due days
         | tent  | Vera   | 2026-11-05 |         |
 
     Scenario: a day that doesn't exist
-      Given a loan with thing "tent", person "Vera", since "2026-11-05"
-      When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-31" as $answer
-      And the loans are read as $loans
+      Given a loan with {thing: tent, person: Vera, since: 2026-11-05}
+      When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-31" -> $answer
+      And the loans are read -> $loans
       Then $answer is refused because "2026-11-31 is not a day in the calendar"
       And $loans equals:
         | thing | person | since      | due day |
