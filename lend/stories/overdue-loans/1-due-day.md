@@ -43,7 +43,8 @@ Feature: due days
       Given a loan with {thing: tent, person: Vera, since: 2026-11-05}
       When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-05" -> $answer
       And the loans are read -> $loans
-      Then $answer is refused because "2026-11-05 is before the loan begins"
+      Then $answer.refused equals true
+      And $answer.reason equals "2026-11-05 is before the loan begins"
       And $loans equals:
         | thing | person | since      | due_day |
         |-------|--------|------------|---------|
@@ -53,7 +54,8 @@ Feature: due days
       Given a loan with {thing: tent, person: Vera, since: 2026-11-05}
       When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-31" -> $answer
       And the loans are read -> $loans
-      Then $answer is refused because "2026-11-31 is not a day in the calendar"
+      Then $answer.refused equals true
+      And $answer.reason equals "2026-11-31 is not a day in the calendar"
       And $loans equals:
         | thing | person | since      | due_day |
         |-------|--------|------------|---------|

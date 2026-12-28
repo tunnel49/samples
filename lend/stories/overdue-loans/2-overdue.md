@@ -46,6 +46,12 @@ Feature: overdue loans
         |-------------|--------|------------|
         | step ladder | Omar   | 2026-11-03 |
         | drill       | Anna   | 2026-11-08 |
+
+    Scenario: nothing is overdue
+      Given a loan with {thing: drill, person: Anna, due_day: 2026-11-08}
+      And a loan with {thing: tent, person: Vera}
+      When the overdue loans on "2026-11-08" are read
+      Then $result is empty
 ```
 
 ## On the command line
