@@ -8,7 +8,7 @@ story: story.md
 **What it gives the Story:** the day that decides whether a loan is overdue. Of use by itself too: the list then says
 when each thing should be back.
 
-**Not ready to start:** the words of `lending v0` aren't defined yet.
+**Not ready to start:** its new words, such as `due_day`, aren't in [lending.yaml](../../lending.yaml) yet.
 
 ## What must hold
 ```gherkin

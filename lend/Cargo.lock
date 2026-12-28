@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "dialekt"
 version = "0.0.0"
-source = "git+https://github.com/tunnel49/dialekt?rev=cdbc060e29e87f1e55ee2ee52e6c2387c7da6a40#cdbc060e29e87f1e55ee2ee52e6c2387c7da6a40"
+source = "git+https://github.com/tunnel49/dialekt?rev=8b0f998ebf296f2b99376af308c9b665051715a0#8b0f998ebf296f2b99376af308c9b665051715a0"
 dependencies = [
  "gherkin",
  "yaml_serde",
@@ -20,7 +20,7 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 [[package]]
 name = "gherkin"
 version = "0.0.0"
-source = "git+https://github.com/tunnel49/dialekt?rev=cdbc060e29e87f1e55ee2ee52e6c2387c7da6a40#cdbc060e29e87f1e55ee2ee52e6c2387c7da6a40"
+source = "git+https://github.com/tunnel49/dialekt?rev=8b0f998ebf296f2b99376af308c9b665051715a0#8b0f998ebf296f2b99376af308c9b665051715a0"
 
 [[package]]
 name = "hashbrown"
