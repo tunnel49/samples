@@ -17,5 +17,6 @@ out.
 - [ ] Someone who said when a thing should be back can see, from the day after, that it is overdue and who has it
 
 ## Tasks
-1. [A loan can have a day when it is due](1-due-day.md)
-2. [`lend overdue` shows the loans that are late](2-overdue.md)
+1. [The spec can speak of due days and overdue loans](1-words.md)
+2. [A loan can have a day when it is due](2-due-day.md)
+3. [`lend overdue` shows the loans that are late](3-overdue.md)
