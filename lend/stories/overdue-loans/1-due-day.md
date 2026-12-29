@@ -15,7 +15,7 @@ when each thing should be back.
 Feature: lending
   Uses:
     data v0
-    lending v0
+    /lend/lending.yaml
 
   + Rule: A loan says when it is due, if a day was agreed
 
