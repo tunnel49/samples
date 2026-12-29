@@ -1,48 +1,49 @@
 language: lending
-version: v0
 about: Who has borrowed what, and since when.
 
 values:
-  thing:
+  - name: thing
     means: What is lent.
     type: str
-  person:
+  - name: person
     means: Who has it.
     type: str
-  day:
+  - name: day
     means: A day in the calendar, written as 2026-11-06.
     type: str
-  loans:
-    means: A list with the thing, the person and the first day of each loan.
-    type: seq
+  - name: row
+    means: A loan as it is stored and shown.
+    fields: {thing: thing, person: person, since: day}
+  - name: loans
+    means: The loans that haven't ended, in the order they were made.
+    type: seq(row)
+  - name: answer
+    means: What comes of trying to lend a thing or to give it back. The reason is left out unless it was refused.
+    fields: {refused: bool, reason: str}
 
 kinds:
-  loan:
+  - name: loan
     means: One thing that one person has, from a day until it ends.
     fields: {thing: thing, person: person, since: day}
     calls: lend(thing, person, since)
-  answer:
-    means: What comes of trying to lend a thing or to give it back.
-    fields: {refused: bool, reason: str}
-    reads: read_answer(answer, field)
 
 actions:
-  the stored loans are:
+  - sentence: the stored loans are
+    takes: loans
     means: The loans are there already, as an earlier version of lend has stored them.
-    block: loans
     calls: store(loans)
-  <loan> ends:
+  - sentence: <loan> ends
     means: The thing is given back.
     calls: end(loan)
-  the loans are read:
-    means: Gives the loans that haven't ended, in the order they were made.
+  - sentence: the loans are read
     gives: loans
+    means: Gives the loans that haven't ended, in the order they were made.
     calls: read_loans()
-  we try to lend <thing> to <person> on <day>:
+  - sentence: we try to lend <thing> to <person> on <day>
+    gives: answer
     means: Makes a loan from that day, unless lend refuses it.
-    gives: answer
     calls: try_to_lend(thing, person, day)
-  we try to give back <thing>:
-    means: Ends the loan of the thing, unless lend refuses it.
+  - sentence: we try to give back <thing>
     gives: answer
+    means: Ends the loan of the thing, unless lend refuses it.
     calls: try_to_give_back(thing)

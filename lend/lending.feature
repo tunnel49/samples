@@ -1,7 +1,7 @@
 Feature: lending
   Uses:
     data v0
-    lending v0
+    /lend/lending.yaml
 
   Rule: A loan says who has what, and since when
 

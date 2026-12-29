@@ -15,7 +15,7 @@ blocked-by: 1-due-day.md
 Feature: lending
   Uses:
     data v0
-    lending v0
+    /lend/lending.yaml
 
   + Rule: A loan is overdue from the day after its due day until it ends
 

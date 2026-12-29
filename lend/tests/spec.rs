@@ -11,21 +11,18 @@ use lend::loans::{Loan, Loans};
 use yaml_serde::{Mapping, Value};
 
 fn lending() -> Code<Lender> {
-    Code::new(include_str!("../lending.yaml"), Lender::new)
+    Code::of("lending", Lender::new)
         .introduces("lend", Lender::lend)
         .acts("store", Lender::store)
         .acts("end", Lender::end)
         .gives("read_loans", Lender::read_loans)
         .gives("try_to_lend", Lender::try_to_lend)
         .gives("try_to_give_back", Lender::try_to_give_back)
-        .reads("read_answer", Lender::read_answer)
 }
 
-/// One scenario, with a file of loans of its own. A loan is known by its thing, and an answer by its number.
+/// One scenario, with a file of loans of its own. A loan is known by its thing.
 struct Lender {
     file: PathBuf,
-    /// Why each try was refused, if it was.
-    answers: Vec<Option<String>>,
 }
 
 impl Lender {
@@ -33,10 +30,7 @@ impl Lender {
         static SCENARIOS: AtomicUsize = AtomicUsize::new(0);
         let n = SCENARIOS.fetch_add(1, Ordering::Relaxed);
         let file = env::temp_dir().join(format!("lend-spec-{}-{n}", process::id()));
-        Lender {
-            file,
-            answers: Vec::new(),
-        }
+        Lender { file }
     }
 
     fn lend(&mut self, with: &[Part]) -> Result<String, String> {
@@ -88,25 +82,13 @@ impl Lender {
     fn try_to_lend(&mut self, with: &[Part]) -> Result<Part, String> {
         let [thing, person, since] = texts(with)?;
         let tried = self.add(thing, person, day(since)?);
-        Ok(self.answer(tried))
+        Ok(answer(tried))
     }
 
     fn try_to_give_back(&mut self, with: &[Part]) -> Result<Part, String> {
         let [thing] = texts(with)?;
         let tried = self.remove(thing);
-        Ok(self.answer(tried))
-    }
-
-    fn read_answer(&mut self, with: &[Part]) -> Result<Part, String> {
-        let [answer, field] = texts(with)?;
-        let why = &self.answers[answer.parse::<usize>().map_err(|e| e.to_string())?];
-        match field {
-            "refused" => Ok(Part::Value(why.is_some().into())),
-            _ => why
-                .clone()
-                .map(|w| Part::Value(w.into()))
-                .ok_or("it wasn't refused".to_string()),
-        }
+        Ok(answer(tried))
     }
 
     fn add(&self, thing: &str, person: &str, since: Date) -> Result<(), String> {
@@ -124,11 +106,13 @@ impl Lender {
         loans.remove(thing)?;
         loans.write(&self.file)
     }
+}
 
-    fn answer(&mut self, tried: Result<(), String>) -> Part {
-        self.answers.push(tried.err());
-        Part::Thing((self.answers.len() - 1).to_string())
-    }
+/// The reason is there only if it was refused.
+fn answer(tried: Result<(), String>) -> Part {
+    let mut fields = Mapping::from_iter([("refused".into(), tried.is_err().into())]);
+    fields.extend(tried.err().map(|why| ("reason".into(), why.into())));
+    Part::Value(Value::Mapping(fields))
 }
 
 impl Drop for Lender {
