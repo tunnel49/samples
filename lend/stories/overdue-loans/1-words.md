@@ -19,10 +19,10 @@ values:
     choice: {is: true, isn't: false}
 
 actions:
-  - sentence: we try to lend <thing> to <person> on <day> until <due_day:day>
+  - sentence: we try to lend <thing> to <person> on <day> due on <due_day:day>
     gives: answer
     means: Makes a loan from the first day with the second as its due day, unless lend refuses it.
-    calls: try_to_lend_until(thing, person, day, due_day)
+    calls: try_to_lend_with_due_day(thing, person, day, due_day)
   - sentence: the overdue loans on <day> are read
     gives: seq(row)
     means: Gives the loans that are overdue on that day, in the order lend shows them, without the day they began.
@@ -54,7 +54,7 @@ kinds:
 ## The functions behind them
 In [tests/spec.rs](../../tests/spec.rs):
 - `lend` fills in what isn't given. With a due day it fails with "not built yet".
-- `try_to_lend_until`, `read_overdue` and `check_overdue` fail with "not built yet".
+- `try_to_lend_with_due_day`, `read_overdue` and `check_overdue` fail with "not built yet".
 
 The Tasks that are blocked by this one make them ask `lend` instead.
 
