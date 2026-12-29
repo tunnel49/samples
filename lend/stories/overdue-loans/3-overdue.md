@@ -2,13 +2,11 @@
 type: Task
 kind: Change
 story: story.md
-blocked-by: 1-due-day.md
+blocked-by: [1-words.md, 2-due-day.md]
 ---
 # `lend overdue` shows the loans that are late
 
 **What it gives the Story:** the overdue loans, apart from all the others.
-
-**Not ready to start:** its new words, such as `is overdue on`, aren't in [lending.yaml](../../lending.yaml) yet.
 
 ## What must hold
 ```gherkin

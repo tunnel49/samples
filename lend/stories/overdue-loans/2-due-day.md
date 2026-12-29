@@ -2,13 +2,12 @@
 type: Task
 kind: Change
 story: story.md
+blocked-by: 1-words.md
 ---
 # A loan can have a day when it is due
 
 **What it gives the Story:** the day that decides whether a loan is overdue. Of use by itself too: the list then says
 when each thing should be back.
-
-**Not ready to start:** its new words, such as `due_day`, aren't in [lending.yaml](../../lending.yaml) yet.
 
 ## What must hold
 ```gherkin
@@ -39,7 +38,7 @@ Feature: lending
 
     + Scenario: due the day before
       Given a loan with {thing: tent, person: Vera, since: 2026-11-05}
-      When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-05" -> $answer
+      When we try to lend "drill" to "Anna" on "2026-11-06" due on "2026-11-05" -> $answer
       And the loans are read -> $loans
       Then $answer.refused equals true
       And $answer.reason equals "2026-11-05 is before the loan begins"
@@ -50,7 +49,7 @@ Feature: lending
 
     + Scenario: a day that doesn't exist
       Given a loan with {thing: tent, person: Vera, since: 2026-11-05}
-      When we try to lend "drill" to "Anna" on "2026-11-06" until "2026-11-31" -> $answer
+      When we try to lend "drill" to "Anna" on "2026-11-06" due on "2026-11-31" -> $answer
       And the loans are read -> $loans
       Then $answer.refused equals true
       And $answer.reason equals "2026-11-31 is not a day in the calendar"
@@ -61,7 +60,7 @@ Feature: lending
 ```
 
 ## On the command line
-- `lend out drill Anna 2026-11-08` lends the drill until that day. Without a day it works as it does now.
+- `lend out drill Anna 2026-11-08` lends the drill, due on that day. Without a day it works as it does now.
 - `lend list` shows `drill: Anna, since 2026-11-06, due 2026-11-08`. A loan without a due day is shown as it is now.
 
 ## What it assumes
